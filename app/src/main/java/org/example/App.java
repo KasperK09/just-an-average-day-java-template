@@ -4,6 +4,8 @@
 
 package org.example;
 
+import java.util.Arrays;
+
 public class App {
 
     public int maximumUsingForLoop(int[] nums) {
@@ -16,5 +18,53 @@ public class App {
         }
 
         return maximum;
+    }
+    
+    public int minimumUsingForLoop(int[] nums) {
+        int minimum = nums[0];
+
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] < minimum) {
+                minimum = nums[i];
+            }
+        }
+
+        return minimum;
+    }
+
+    public int sumUsingForLoop(int[] nums) {
+        int sum = 0;
+
+        for (int i = 0; i < nums.length; i++) {
+            sum += nums[i];
+        }
+
+        return sum;
+    }
+
+    public int averageUsingForLoop(int[] nums) {
+        int sum = 0;
+
+        for (int i = 0; i < nums.length; i++) {
+            sum += nums[i];
+        }
+
+        return sum / nums.length;
+    }
+
+    public int maximumUsingStream(int[] nums) {
+        return Arrays.stream(nums).max().getAsInt();
+    }
+
+    public int minimumUsingStream(int[] nums) {
+        return Arrays.stream(nums).min().getAsInt();
+    }
+
+    public int sumUsingStream(int[] nums) {
+        return Arrays.stream(nums).sum();
+    }
+
+    public int averageUsingStream(int[] nums) {
+        return (int) Arrays.stream(nums).average().getAsDouble();
     }
 }
